@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>TO DO LIST</title>
+
+    <style>
+
+        body{
+            margin:0;
+            background:#e8e8e8;
+            font-family:Arial;
+        }
+
+        .container{
+            width:400px;
+            margin:120px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px #bbb;
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:25px;
+        }
+
+        input{
+            width:220px;
+            padding:10px;
+            border:1px solid gray;
+            border-radius:5px;
+        }
+
+        .add{
+            padding:10px 15px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+        }
+
+        ul{
+            padding:0;
+        }
+
+        li{
+            list-style:none;
+            background:#f2f2f2;
+            margin-top:10px;
+            padding:10px;
+            border-radius:5px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            border:none;
+            padding:6px;
+            border-radius:4px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>TO DO LIST</h2>
+
+<input
+type="text"
+id="task"
+placeholder="Enter your task">
+
+<button
+class="add"
+onclick="addTask()">
+
+Add
+
+</button>
+
+<ul id="list"></ul>
+
+</div>
+
+
+<script>
+
+function addTask(){
+
+let task=document.getElementById("task");
+
+if(task.value==""){
+alert("Please enter task");
+return;
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=`
+
+<span>${task.value}</span>
+
+<button
+class="delete"
+onclick="deleteTask(this)">
+
+Delete
+
+</button>
+
+`;
+
+document.getElementById("list").appendChild(li);
+
+task.value="";
+
+}
+
+function deleteTask(button){
+
+button.parentElement.remove();
+
+}
+
+</script>
+
+</body>
+
+</html>

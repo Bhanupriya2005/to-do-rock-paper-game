@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <style>
+
+        body{
+            text-align:center;
+            background-color:#dfe9f3;
+            font-family:Arial;
+            margin-top:100px;
+        }
+
+        .box{
+            width:350px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:8px;
+        }
+
+        button{
+            padding:10px;
+            margin:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Rock Paper Scissors Game</h2>
+<button onclick="game('rock')">
+Rock
+</button>
+<button onclick="game('paper')">
+Paper
+</button>
+<button onclick="game('scissors')">
+Scissors
+</button>
+<p id="answer"></p>
+</div>
+<script>
+function game(user){
+var options=["rock","paper","scissors"];
+var computer=
+options[Math.floor(Math.random()*3)];
+var msg="";
+if(user==computer){
+msg="Match Draw";
+}
+else if(
+(user=="rock" && computer=="scissors") ||
+(user=="paper" && computer=="rock") ||
+(user=="scissors" && computer=="paper")
+){
+msg="You Win";
+
+}
+
+else{
+
+msg="Computer Win";
+
+}
+
+document.getElementById("answer").innerHTML=
+
+"Computer : "
+
++ computer +
+
+"<br>"
+
++
+
+msg;
+
+}
+
+</script>
+
+</body>
+
+</html>
